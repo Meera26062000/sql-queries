@@ -1,0 +1,12 @@
+--Count orders per customer
+select customerid,
+COUNT(orderid) over(partition by customerid) as orderpercust
+from Sales.Orders
+
+--- total sales of all orders that share the same orderstatus.
+select 
+orderid,
+orderstatus,
+Sales,
+SUM(Sales) over (partition by orderstatus) as salesbystatus
+from Sales.Orders
